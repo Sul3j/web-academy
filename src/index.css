@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased transition-colors; }
+.dark body { @apply bg-slate-950 text-slate-200; }
+.dark { color-scheme: dark; }
+
+.cm-editor { font-size: 13.5px; }
+.cm-editor .cm-scroller { font-family: var(--font-mono); line-height: 1.55; }
+.cm-editor.cm-focused { outline: none !important; }
+
+.md h2 { @apply text-xl font-bold text-slate-900 mt-8 mb-3 flex items-center gap-2; }
+.md h3 { @apply text-lg font-semibold text-slate-900 mt-6 mb-2; }
+.md p { @apply my-3 leading-7; }
+.md ul { @apply my-3 list-disc pl-6 space-y-1.5; }
+.md ol { @apply my-3 list-decimal pl-6 space-y-1.5; }
+.md li { @apply leading-7; }
+.md a { @apply text-indigo-600 underline underline-offset-2 hover:text-indigo-800; }
+.md strong { @apply font-semibold text-slate-900; }
+.md code.inline { @apply font-mono text-[0.85em] px-1.5 py-0.5 rounded-md bg-slate-200/70 text-rose-700; }
+.md table { @apply my-4 w-full text-sm border-collapse overflow-hidden rounded-lg; }
+.md th { @apply bg-slate-100 text-left font-semibold px-3 py-2 border border-slate-200; }
+.md td { @apply px-3 py-2 border border-slate-200 align-top; }
+.md blockquote { @apply my-4; }
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+.scroll-dark::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-dark::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+
+/* ---- ciemny motyw: treść lekcji ---- */
+.dark .md h2, .dark .md h3, .dark .md strong { @apply text-slate-100; }
+.dark .md a { @apply text-indigo-300 hover:text-indigo-200; }
+.dark .md code.inline { @apply bg-slate-800 text-rose-300; }
+.dark .md th { @apply bg-slate-800 border-slate-700 text-slate-100; }
+.dark .md td { @apply border-slate-700; }
+.dark .scroll-thin::-webkit-scrollbar-thumb { background: #334155; }
